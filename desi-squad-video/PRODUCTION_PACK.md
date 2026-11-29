@@ -94,3 +94,68 @@ ffmpeg -i final.mp4 -vf "drawtext=text='Abhinav KR · AI-generated':fontcolor=wh
 - Veo refuses a real face → try Ingredients to Video with the still. If that fails too, use Kling for that shot.
 - A face drifts after 3 tries → regenerate the still, not the clip.
 - Get each friend's OK before posting.
+
+---
+
+# EXTENDED CUT: 2 minutes (~2:01)
+
+Same stills, prompts and settings as above, plus 3 new stills and 8 new shots (N1–N8).
+Generate every clip at 8 s, then trim to the "Use" length in CapCut.
+
+## Edit timeline
+| # | Shot | Source | Use | Ends at |
+|---|---|---|---|---|
+| 1 | Cold open: village wakes | N1 | 4 s | 0:04 |
+| 2 | Boots | Shot 1 | 5 s | 0:09 |
+| 3 | The walk | Shot 2 | 8 s | 0:17 |
+| 4 | Village reacts | Shot 3 | 8 s | 0:25 |
+| 5 | Stand-off with the cow | N2 | 8 s | 0:33 |
+| 6 | Speedster arrives | Shot 4 | 8 s | 0:41 |
+| 7 | Speedster stuck behind buffalo | N3 | 6 s | 0:47 |
+| 8 | Strongman arrives | Shot 5 | 8 s | 0:55 |
+| 9 | Strongman rescues veg cart | N4 | 6 s | 1:01 |
+| 10 | Gadget guy | Shot 6 | 5 s | 1:06 |
+| 11 | Drone fail | N5 | 6 s | 1:12 |
+| 12 | Rooftop briefing | N6 | 6 s | 1:18 |
+| 13 | Squad walk | Shot 7 | 6 s | 1:24 |
+| 14 | He spots it | Shot 8 | 5 s | 1:29 |
+| 15 | The mission | Shot 9 | 8 s | 1:37 |
+| 16 | Betrayal | Shot 10 | 8 s | 1:45 |
+| 17 | Party crashers | N7 | 6 s | 1:51 |
+| 18 | Walk into the sunrise | N8 | 5 s | 1:56 |
+| — | Hold on last frame + watermark | | 5 s | 2:01 |
+
+## New stills (Gemini)
+| Still | Person | [POSE] (use the base prompt + costumes from Step 1) |
+|---|---|---|
+| S9 | LEAD | Side profile, standing face to face with a white cow in the lane, arms crossed |
+| S10 | Squad, NO face refs | Four caped silhouettes on a village rooftop next to a water tank, backlit by the rising sun, faces in shadow |
+| S11 | Built in 2 passes | Same chai stall table as S8: squad slumped and sad; cameo friends walking in holding a cake and party poppers, cameo faces small and in the background |
+
+## New shot prompts
+**N1 · Cold open.** Flow/Veo, text only
+> Wide establishing shot of a small Indian village at sunrise: mist over brick and mud rooftops, smoke from a chulha, a rooster on a wall, a man cycling past with milk cans. Slow drone push-in toward a narrow lane. Audio: rooster crow, temple bell far away, birds.
+
+**N2 · Stand-off with the cow.** Flow/Veo, start S9
+> The caped man and a white cow stare at each other in total silence in the middle of the lane. He narrows his eyes. The cow slowly chews and does not move. After a beat, he quietly steps around it. Audio: wind, slow chewing, a single cow bell clank.
+
+**N3 · Speedster stuck.** Flow/Veo, start S4
+> The man on the blue motorbike revs dramatically, then is forced to crawl at walking pace behind a slow buffalo in the narrow lane. He taps the bike's horn; it gives a tiny weak beep. He sighs behind his aviators. Audio: big engine rev, then a tiny horn beep.
+
+**N4 · Strongman's good deed.** Flow/Veo, start S5
+> The bearded man in the orange gamchha cape lifts a vegetable seller's wooden handcart out of a pothole with one heroic heave. The grateful old seller hands him a single tomato. He accepts it with a solemn nod. Audio: strain grunt, wooden cart thud, gentle laugh.
+
+**N5 · Drone fail.** Flow/Veo, start S6
+> The man in the tactical vest launches a small black drone from his hand. It rises dramatically, then immediately tangles in a clothesline of drying colorful saris and hangs there. He stares up, expressionless. Audio: drone whirr, fabric snag, drone whine cutting out.
+
+**N6 · Rooftop briefing.** Flow/Veo, start S10
+> Four caped silhouettes stand on a village rooftop backlit by the rising sun, capes and gamchhas blowing. The leader slowly raises an arm and points toward the distance. The others turn their heads in unison. Audio: deep cinematic drum, wind.
+
+**N7 · Party crashers.** Flow/Veo, start S11
+> At the chai stall the four costumed men sit slumped and heartbroken. Behind them, a group of friends bursts in holding a birthday cake and firing a party popper; confetti rains down on the sad superheroes, who don't react at all. Audio: party popper bang, friends cheering, one superhero sighs.
+
+**N8 · Into the sunrise.** Flow/Veo, start S1
+> The caped man walks slowly away down the lane into the golden sunrise, cape flowing. After a moment, the white cow casually follows a few steps behind him, like a sidekick. Hold wide. Audio: soft heroic music, cow bell fading.
+
+## Budget reality
+About 26 clip generations, assuming 2 attempts per shot, plus 11 stills. Clips 15 and 17 have the most faces and will need the most retries.
