@@ -4,13 +4,30 @@
 
 **Stills: EDIT the real photo, don't GENERATE a new one.** Generating from a reference redraws the face. Editing keeps it.
 In Gemini, upload ONE clear photo of that person and use:
-> Edit this photo. Do not change his face, head, hair, skin tone or expression in any way. Change only his clothes to [COSTUME] and replace the background with a narrow lane in Jamalpur, Bihar at sunrise: red-brick British-era railway quarters, cycle-rickshaws, the green Kali Pahar hill behind. Keep the original camera angle. Vertical 9:16.
+> Edit this photo. Do not change his face, head, hair, skin tone or expression in any way. Change only his clothes to [COSTUME] and replace the background with a narrow lane in Jamalpur, Bihar at sunrise: red-brick British-era railway quarters, cycle-rickshaws, the green Kali Pahadi hill with a small Kali temple on top behind. Keep the original camera angle. Vertical 9:16.
 
 Check each still side by side with the original photo. If it doesn't look like the person, don't use it.
 
 **Clips: Veo will still drift a little.** To limit it:
 - Use 4–6 s clips. Keep the face large and front-facing, and avoid head turns.
 - **Face-swap pass:** after generating, run each clip through a face-swap tool, using the person's ORIGINAL crop as the source face. Higgsfield's face swap is one option; FaceFusion (free, needs a PC with a GPU) is another. This puts the real face back on every frame. It's the only reliable way to keep a face identical across 2 minutes.
+
+## Real places, number plates, PIN code
+Places used (all in or near Jamalpur, Munger district): Jamalpur Junction station, Jamalpur Locomotive Workshop (1862), IRIMEE, Kali Pahadi and its Kali temple, Sadar Bazar, JSA Stadium, Jamalpur Golf Course, the Jamalpur railway tunnel, and the villages Halimpur, Safiabad, Ithari and Pattam (all under PIN 811214). Munger Fort is in Munger town.
+
+**Number plates and signboards: AI video garbles text.** Don't rely on Veo to write "BR 08" or "811214".
+1. **In the stills (Gemini edit):** add to the prompt: `The motorbike's number plate reads "BR 08 X 0001" in clear black letters on a white plate.` Gemini writes text far better than Veo, and Frames to Video starts from that exact frame.
+2. **If the plate warps once the clip moves:** in CapCut, add a text sticker "BR 08 X 0001" on a white box, then use Tracking to pin it to the plate.
+3. Signboards the same way. For example, on the chai stall in clip 4 add: `A painted wooden signboard above the stall reads "Sadar Bazar, Jamalpur – 811214".`
+
+Plates (made-up numbers; any real-format plate could belong to someone, so use your friends' own plates if you'd rather):
+| Vehicle | Clip | Plate |
+|---|---|---|
+| F2's blue motorbike | 6 | BR 08 X 0001 |
+| Bike C12 overtakes | 19 | BR 08 X 0002 |
+| Cycle-rickshaw / auto in background | 3, 7 | BR 08 X 0003 |
+
+PIN 811214 appears on: the chai stall signboard (clip 4), a shop signboard in Sadar Bazar (clip 18), and the end card ("Jamalpur, Munger, Bihar – 811214").
 
 ## FIX 2: Language is Angika
 - **Don't ask Veo to speak Angika.** It will come out as Hindi or a generic accent. In every Veo prompt, keep the "Audio:" line to sounds only (no dialogue), then add voices in the edit.
@@ -52,7 +69,7 @@ Delete any recruitment row below for a person who's a duplicate.
 Upload ONLY that person's crop each time.
 
 **Cameo still template**
-> Keep this man's exact face, skin tone, hairstyle, beard and clothing from the reference photo. Add an orange cotton gamchha tied around his neck as a superhero cape. [POSE]. A narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, at sunrise, dusty ground. Photorealistic, cinematic 35mm, warm side light, vertical 9:16.
+> Keep this man's exact face, skin tone, hairstyle, beard and clothing from the reference photo. Add an orange cotton gamchha tied around his neck as a superhero cape. [POSE]. A narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahadi hill with a small Kali temple on top behind, at sunrise, dusty ground. Photorealistic, cinematic 35mm, warm side light, vertical 9:16.
 
 Squad stills S1–S11 are as in PRODUCTION_PACK.md. New stills: R01–R13 (one per cameo, pose listed in the table below), plus S12 (chai-wala, no reference).
 
@@ -65,16 +82,35 @@ Lead's cape in the foreground = "the shoulder and black cape of a caped man, see
 ### Act 1
 | # | Use | Start | Prompt |
 |---|---|---|---|
-| 1 | 4 s | text | Wide establishing shot of Jamalpur, Bihar at sunrise: mist over red-brick British-era railway quarters, an old steam locomotive on display, railway tracks, the green Kali Pahar hill behind, a rooster on a wall. Slow aerial push-in toward a narrow lane. Photorealistic, cinematic, vertical 9:16. Audio: rooster crow, distant temple bell. |
-| 2 | 5 s | S3 | Low-angle close-up of black armored boots stepping slowly onto a dusty lane in Jamalpur, Bihar, dust puffs in golden light, cape hem swaying. Camera tilts up to the utility belt. Audio: heavy footsteps on gravel. |
-| 3 | 7 s | S1 | Tracking shot from behind as a man in a matte-black armored suit and long black cape walks down a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, cape rippling, a white cow crossing ahead. Audio: footsteps, cow bell. |
-| 4 | 4 s | S12 | At a roadside chai stall beside the railway line in Jamalpur, Bihar, a plump chai seller in a vest stares at an empty steel tray in horror, then throws his hands up and shouts. Photorealistic, cinematic, vertical 9:16. Audio: a dramatic shocked shout, a dropped ladle clangs. |
+| 1 | 4 s | text | Wide establishing shot of Jamalpur, Bihar at sunrise: mist over red-brick British-era railway quarters, an old steam locomotive on display, railway tracks, the green Kali Pahadi hill with a small Kali temple on top behind, a rooster on a wall. Slow aerial push-in toward a narrow lane. Photorealistic, cinematic, vertical 9:16. Audio: rooster crow, distant temple bell. |
+| 2 | 5 s | S3 | Low-angle close-up of black armored boots stepping slowly off a train onto the platform of Jamalpur Junction railway station, dust puffs in golden light, cape hem swaying. Camera tilts up to the utility belt. Audio: heavy footsteps on gravel. |
+| 3 | 7 s | S1 | Tracking shot from behind as a man in a matte-black armored suit and long black cape walks out of Jamalpur Junction railway station into Sadar Bazar, Jamalpur, Munger, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahadi hill with a small Kali temple on top behind, cape rippling, a white cow crossing ahead. Audio: footsteps, cow bell. |
+| 4 | 4 s | S12 | At a roadside chai stall in Sadar Bazar near Jamalpur Junction station, Munger, Bihar, a plump chai seller in a vest stares at an empty steel tray in horror, then throws his hands up and shouts. Photorealistic, cinematic, vertical 9:16. Audio: a dramatic shocked shout, a dropped ladle clangs. |
 | 5 | 4 s | S2 | Slow push-in on the serious face of a man in a black armored suit and black half-mask over his eyes. He slowly turns to look straight into the camera. Subtle movement only. Audio: low dramatic music hit. |
 
 S12 (chai-wala, no reference): "plump middle-aged Indian chai seller in a white vest at a roadside chai stall with a yellow wooden table, holding an empty steel tray, sunrise, photorealistic, 9:16"
 
 ### Act 2: Recruitment
-Each prompt starts with: **"In a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, at sunrise, the shoulder and black cape of a caped man are out of focus in the foreground. Beyond him,"** and ends with **"Photorealistic, cinematic, vertical 9:16."**
+Each prompt starts with: **"In [PLACE], Jamalpur, Munger, Bihar, at sunrise, the shoulder and black cape of a caped man are out of focus in the foreground. Beyond him,"** and ends with **"Photorealistic, cinematic, vertical 9:16."** Replace [PLACE] with that row's place from the table below.
+
+| # | [PLACE] |
+|---|---|
+| 6 F2 | the road below Kali Pahadi hill, a small Kali temple on the hilltop |
+| 7 F1 | a crowded lane in Sadar Bazar |
+| 8 F3 | the old red-brick gate of the Jamalpur Locomotive Workshop, built in 1862 |
+| 9 C01 | a mango orchard in Halimpur village |
+| 10 C02 | a flat rooftop with Kali Pahadi hill in the distance |
+| 11 C03 | a chai stall outside Jamalpur Junction railway station |
+| 12 C04 | the open ground of JSA Stadium |
+| 13 C05 | the green fairway of the Jamalpur Golf Course |
+| 14 C06 | the stone steps up Kali Pahadi hill |
+| 15 C08 | outside the colonial-era building of IRIMEE, the Indian Railways institute |
+| 16 C09 | the fields of Safiabad village |
+| 17 C10 | the hilltop Kali temple on Kali Pahadi |
+| 18 C11 | a busy shopfront street in Sadar Bazar |
+| 19 C12 | the road beside the railway tracks near Jamalpur tunnel |
+| 20 C14 | a mud courtyard in Ithari village |
+| 21 C16 | the old gate of Munger Fort |
 
 | # | Who | Hero name | Use | Start still / [POSE] | Prompt middle |
 |---|---|---|---|---|---|
@@ -101,10 +137,10 @@ Each prompt starts with: **"In a narrow lane in Jamalpur, Bihar, an old railway 
 | # | Use | Start | Prompt |
 |---|---|---|---|
 | 22 | 16 s | — | **Lineup montage, no generation:** freeze the last frame of clips 5–21, 1 s each, with a whoosh sound on each cut. This is your "everyone together" moment, and every face is one Veo already got right. |
-| 23 | 7 s | S7 (no face refs) | Slow-motion wide shot from behind: a large group of men march side by side down a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, one in a full black armored suit and long black cape at the center, all the others wearing everyday shirts with orange gamchhas tied as capes, capes billowing. Villagers step aside; a dog trots along. Golden sunrise, dust. Photorealistic, cinematic, vertical 9:16. Audio: epic drums, synchronized footsteps. |
-| 24 | 5 s | text | Close-up: behind a haystack beside the railway line in Jamalpur, Bihar, a white cow chews slowly, a few crumbs of samosa pastry on its lips. It looks up at the camera, unbothered. Photorealistic, cinematic, vertical 9:16. Audio: music stops dead, slow crunching. |
+| 23 | 7 s | S7 (no face refs) | Slow-motion wide shot from behind: a large group of men march side by side down a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahadi hill with a small Kali temple on top behind, one in a full black armored suit and long black cape at the center, all the others wearing everyday shirts with orange gamchhas tied as capes, capes billowing. Villagers step aside; a dog trots along. Golden sunrise, dust. Photorealistic, cinematic, vertical 9:16. Audio: epic drums, synchronized footsteps. |
+| 24 | 5 s | text | Close-up: behind a haystack beside the railway tracks in Pattam village near Jamalpur, Munger, Bihar, a white cow chews slowly, a few crumbs of samosa pastry on its lips. It looks up at the camera, unbothered. Photorealistic, cinematic, vertical 9:16. Audio: music stops dead, slow crunching. |
 | 25 | 4 s | S2 | Slow push-in on the masked man's face as he closes his eyes in silent despair. Subtle movement only. Audio: a single cow bell clank. |
-| 26 | 10 s | — | **Credits on REAL photos, no generation:** the birthday group photo, the Durga Puja group photo and the white-kurta selfie, slow pan and zoom on each. Overlay each friend's hero name on screen in CapCut. |
+| 26 | 10 s | — | **Credits on REAL photos, no generation:** the birthday group photo, the Durga Puja group photo and the white-kurta selfie, slow pan and zoom on each. Overlay each friend's hero name on screen in CapCut. Final card: "Jamalpur Ke Rakshak · Jamalpur, Munger, Bihar – 811214". |
 
 S7 for this cut: "a large group of men seen from behind walking down a lane in Jamalpur, Bihar, red-brick railway quarters on both sides; one in a full black armored suit and cape at the center, the rest in everyday shirts with orange gamchha capes; faces not visible". Build it with no face references.
 
