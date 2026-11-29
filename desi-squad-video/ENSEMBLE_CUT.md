@@ -1,4 +1,34 @@
-# Gaon Ke Rakshak: ensemble cut (~2:05, 9:16)
+# Jamalpur Ke Rakshak: ensemble cut (~2:05, 9:16)
+
+## FIX 1: Faces changed. Do this instead
+
+**Stills: EDIT the real photo, don't GENERATE a new one.** Generating from a reference redraws the face. Editing keeps it.
+In Gemini, upload ONE clear photo of that person and use:
+> Edit this photo. Do not change his face, head, hair, skin tone or expression in any way. Change only his clothes to [COSTUME] and replace the background with a narrow lane in Jamalpur, Bihar at sunrise: red-brick British-era railway quarters, cycle-rickshaws, the green Kali Pahar hill behind. Keep the original camera angle. Vertical 9:16.
+
+Check each still side by side with the original photo. If it doesn't look like the person, don't use it.
+
+**Clips: Veo will still drift a little.** To limit it:
+- Use 4–6 s clips. Keep the face large and front-facing, and avoid head turns.
+- **Face-swap pass:** after generating, run each clip through a face-swap tool, using the person's ORIGINAL crop as the source face. Higgsfield's face swap is one option; FaceFusion (free, needs a PC with a GPU) is another. This puts the real face back on every frame. It's the only reliable way to keep a face identical across 2 minutes.
+
+## FIX 2: Language is Angika
+- **Don't ask Veo to speak Angika.** It will come out as Hindi or a generic accent. In every Veo prompt, keep the "Audio:" line to sounds only (no dialogue), then add voices in the edit.
+- **Have your friends record their own lines in Angika on their phones.** It's their real voice and real dialect, which is far better than any AI voice.
+- For lines spoken on camera (clips 4, 5, 25), use a lip-sync tool (Kling Lip Sync, Hedra or similar) to match the clip to the recording. Everything else plays as voice-over.
+
+**Draft Angika lines. Have a native speaker correct them before recording; my Angika is not reliable.**
+| Clip | Who | Line (Devanagari) | Roman | Meaning |
+|---|---|---|---|---|
+| 4 | Chai-wala | अरे बाप रे! हमरॅ समोसा कहाँ गेलै?! | Are baap re! Hamro samosa kahan gelai?! | Oh no! Where did my samosas go?! |
+| 5 | LEAD (you) | आबे सब्भे केॅ बोलाबै लेॅ पड़तै। | Aabe sabbhe ke bolaabai le paṛtai. | Now I'll have to call everyone. |
+| 6 | F2 | चलॅ, देर नै करॅ! | Chalo, der nai karo! | Let's go, no delay! |
+| 18 | C11 | हमरा तेॅ ठंडा लागी रहलॅ छै। | Hamra te thanda laagi rahlo chhai. | I'm feeling cold. |
+| 22 | All (shout) | जमालपुर के रक्षक! | Jamalpur ke Rakshak! | Guardians of Jamalpur! |
+| 24 | Someone, off-screen | ई गाय ही खाय गेलै! | I gaay hi khaay gelai! | The cow ate it! |
+| 25 | LEAD (sigh) | हमरॅ समोसा… | Hamro samosa… | My samosa… |
+
+Give every recruit one short Angika line of their own: record it, drop it on their clip.
 
 Every friend is a hero. Rule that makes it work: **one real face per generated clip.**
 The group moments use shots from behind, freeze-frames and your REAL group photos, never one AI frame full of faces.
@@ -12,7 +42,7 @@ Delete any recruitment row below for a person who's a duplicate.
 - **Everyone else:** THEIR OWN CLOTHES from the photo + an **orange gamchha tied as a cape**. Cheap desi superhero look, and keeping their real outfit helps Veo keep their face.
 
 ## Story
-**Act 1: The alarm (0:00–0:24).** The village wakes. The lead walks in. The chai-wala screams: the legendary samosa tray has vanished. The lead looks at the camera: he needs everyone.
+**Act 1: The alarm (0:00–0:24).** Jamalpur wakes. The lead walks in. The chai-wala screams: the legendary samosa tray has vanished. The lead looks at the camera: he needs everyone.
 **Act 2: Recruitment (0:24–1:38).** One gag per friend, ~5 s each.
 **Act 3: Assemble (1:38–2:05).** Rapid lineup, the squad marches from behind, the culprit is revealed (the cow), then credits roll over your REAL group photos.
 
@@ -22,7 +52,7 @@ Delete any recruitment row below for a person who's a duplicate.
 Upload ONLY that person's crop each time.
 
 **Cameo still template**
-> Keep this man's exact face, skin tone, hairstyle, beard and clothing from the reference photo. Add an orange cotton gamchha tied around his neck as a superhero cape. [POSE]. Narrow Indian village lane at sunrise, brick and mud houses, colorful doors, dusty ground. Photorealistic, cinematic 35mm, warm side light, vertical 9:16.
+> Keep this man's exact face, skin tone, hairstyle, beard and clothing from the reference photo. Add an orange cotton gamchha tied around his neck as a superhero cape. [POSE]. A narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, at sunrise, dusty ground. Photorealistic, cinematic 35mm, warm side light, vertical 9:16.
 
 Squad stills S1–S11 are as in PRODUCTION_PACK.md. New stills: R01–R13 (one per cameo, pose listed in the table below), plus S12 (chai-wala, no reference).
 
@@ -35,16 +65,16 @@ Lead's cape in the foreground = "the shoulder and black cape of a caped man, see
 ### Act 1
 | # | Use | Start | Prompt |
 |---|---|---|---|
-| 1 | 4 s | text | Wide establishing shot of a small Indian village at sunrise: mist over brick and mud rooftops, smoke from a clay stove, a rooster on a wall. Slow aerial push-in toward a narrow lane. Photorealistic, cinematic, vertical 9:16. Audio: rooster crow, distant temple bell. |
-| 2 | 5 s | S3 | Low-angle close-up of black armored boots stepping slowly onto a dusty village lane, dust puffs in golden light, cape hem swaying. Camera tilts up to the utility belt. Audio: heavy footsteps on gravel. |
-| 3 | 7 s | S1 | Tracking shot from behind as a man in a matte-black armored suit and long black cape walks down a narrow Indian village lane, cape rippling, a white cow crossing ahead. Audio: footsteps, cow bell. |
-| 4 | 4 s | S12 | At a roadside chai stall, a plump chai seller in a vest stares at an empty steel tray in horror, then throws his hands up and shouts. Photorealistic, cinematic, vertical 9:16. Audio: a dramatic shocked shout, a dropped ladle clangs. |
+| 1 | 4 s | text | Wide establishing shot of Jamalpur, Bihar at sunrise: mist over red-brick British-era railway quarters, an old steam locomotive on display, railway tracks, the green Kali Pahar hill behind, a rooster on a wall. Slow aerial push-in toward a narrow lane. Photorealistic, cinematic, vertical 9:16. Audio: rooster crow, distant temple bell. |
+| 2 | 5 s | S3 | Low-angle close-up of black armored boots stepping slowly onto a dusty lane in Jamalpur, Bihar, dust puffs in golden light, cape hem swaying. Camera tilts up to the utility belt. Audio: heavy footsteps on gravel. |
+| 3 | 7 s | S1 | Tracking shot from behind as a man in a matte-black armored suit and long black cape walks down a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, cape rippling, a white cow crossing ahead. Audio: footsteps, cow bell. |
+| 4 | 4 s | S12 | At a roadside chai stall beside the railway line in Jamalpur, Bihar, a plump chai seller in a vest stares at an empty steel tray in horror, then throws his hands up and shouts. Photorealistic, cinematic, vertical 9:16. Audio: a dramatic shocked shout, a dropped ladle clangs. |
 | 5 | 4 s | S2 | Slow push-in on the serious face of a man in a black armored suit and black half-mask over his eyes. He slowly turns to look straight into the camera. Subtle movement only. Audio: low dramatic music hit. |
 
 S12 (chai-wala, no reference): "plump middle-aged Indian chai seller in a white vest at a roadside chai stall with a yellow wooden table, holding an empty steel tray, sunrise, photorealistic, 9:16"
 
 ### Act 2: Recruitment
-Each prompt starts with: **"In a narrow Indian village lane at sunrise, the shoulder and black cape of a caped man are out of focus in the foreground. Beyond him,"** and ends with **"Photorealistic, cinematic, vertical 9:16."**
+Each prompt starts with: **"In a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, at sunrise, the shoulder and black cape of a caped man are out of focus in the foreground. Beyond him,"** and ends with **"Photorealistic, cinematic, vertical 9:16."**
 
 | # | Who | Hero name | Use | Start still / [POSE] | Prompt middle |
 |---|---|---|---|---|---|
@@ -71,12 +101,12 @@ Each prompt starts with: **"In a narrow Indian village lane at sunrise, the shou
 | # | Use | Start | Prompt |
 |---|---|---|---|
 | 22 | 16 s | — | **Lineup montage, no generation:** freeze the last frame of clips 5–21, 1 s each, with a whoosh sound on each cut. This is your "everyone together" moment, and every face is one Veo already got right. |
-| 23 | 7 s | S7 (no face refs) | Slow-motion wide shot from behind: a large group of men march side by side down a narrow Indian village lane, one in a full black armored suit and long black cape at the center, all the others wearing everyday shirts with orange gamchhas tied as capes, capes billowing. Villagers step aside; a dog trots along. Golden sunrise, dust. Photorealistic, cinematic, vertical 9:16. Audio: epic drums, synchronized footsteps. |
-| 24 | 5 s | text | Close-up: behind a haystack in an Indian village, a white cow chews slowly, a few crumbs of samosa pastry on its lips. It looks up at the camera, unbothered. Photorealistic, cinematic, vertical 9:16. Audio: music stops dead, slow crunching. |
+| 23 | 7 s | S7 (no face refs) | Slow-motion wide shot from behind: a large group of men march side by side down a narrow lane in Jamalpur, Bihar, an old railway town with red-brick British-era railway quarters, cycle-rickshaws and the green Kali Pahar hill behind, one in a full black armored suit and long black cape at the center, all the others wearing everyday shirts with orange gamchhas tied as capes, capes billowing. Villagers step aside; a dog trots along. Golden sunrise, dust. Photorealistic, cinematic, vertical 9:16. Audio: epic drums, synchronized footsteps. |
+| 24 | 5 s | text | Close-up: behind a haystack beside the railway line in Jamalpur, Bihar, a white cow chews slowly, a few crumbs of samosa pastry on its lips. It looks up at the camera, unbothered. Photorealistic, cinematic, vertical 9:16. Audio: music stops dead, slow crunching. |
 | 25 | 4 s | S2 | Slow push-in on the masked man's face as he closes his eyes in silent despair. Subtle movement only. Audio: a single cow bell clank. |
 | 26 | 10 s | — | **Credits on REAL photos, no generation:** the birthday group photo, the Durga Puja group photo and the white-kurta selfie, slow pan and zoom on each. Overlay each friend's hero name on screen in CapCut. |
 
-S7 for this cut: "a large group of men seen from behind walking down a village lane; one in a full black armored suit and cape at the center, the rest in everyday shirts with orange gamchha capes; faces not visible". Build it with no face references.
+S7 for this cut: "a large group of men seen from behind walking down a lane in Jamalpur, Bihar, red-brick railway quarters on both sides; one in a full black armored suit and cape at the center, the rest in everyday shirts with orange gamchha capes; faces not visible". Build it with no face references.
 
 ## Totals
 - Generated clips: 23 (#22 and #26 need no generation)
