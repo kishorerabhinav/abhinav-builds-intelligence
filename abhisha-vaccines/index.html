@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhisha's Vaccine Diary</title>
+<meta name="theme-color" content="#FF8FB1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Abhisha Vaccines">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👶</text></svg>">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#FFF8F2}
+body{--ink:#3B3355;--muted:#7A7191;--card:#fff;--line:#F1E6F0;
+  --pink-soft:#FFE3EC;--lav:#9B87F5;--lav-soft:#EFEAFE;--mint:#2FA987;--mint-soft:#DDF5EC;
+  --sun:#B97A00;--sun-soft:#FFF1C2;--coral:#E0465E;--coral-soft:#FFE2E6;
+  color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-tap-highlight-color:transparent;padding:calc(16px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 20px 20px;color:#fff;background:linear-gradient(135deg,#FF8FB1 0%,#FFA9A0 45%,#FFC9A3 100%);box-shadow:0 10px 24px -14px rgba(255,111,150,.7)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.18)}
+.hero::before{width:140px;height:140px;right:-40px;top:-50px}
+.hero::after{width:90px;height:90px;right:40px;bottom:-45px}
+.hero-row{position:relative;display:flex;align-items:center;gap:14px}
+.avatar{flex:none;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.hello{margin:0;font-size:13px;font-weight:600;opacity:.92}
+.name{margin:2px 0 0;font-size:26px;font-weight:800;line-height:1.1}
+.age{position:relative;display:inline-flex;gap:6px;margin:14px 0 0;background:rgba(255,255,255,.28);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.born{position:relative;margin:8px 0 0;font-size:12.5px;opacity:.92}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 6px 18px -12px rgba(59,51,85,.25);border:1px solid var(--line)}
+.kicker{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--lav)}
+.next{display:flex;gap:16px;align-items:center}
+.bubble{flex:none;width:92px;height:92px;border-radius:50%;background:var(--lav-soft);border:4px solid #fff;box-shadow:0 0 0 3px var(--lav-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.bubble-num{font-size:34px;font-weight:800;line-height:1;color:var(--lav);font-variant-numeric:tabular-nums}
+.bubble-lbl{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px}
+.next-title{margin:0;font-size:19px;font-weight:800;line-height:1.2}
+.next-date{margin:4px 0 0;font-size:14px;color:var(--muted);font-weight:600}
+.when{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--sun-soft);color:var(--sun)}
+.when.late{background:var(--coral-soft);color:var(--coral)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--pink-soft);color:#C2456F}
+.chip:nth-child(3n+2){background:var(--lav-soft);color:#6B5BB5}
+.chip:nth-child(3n){background:#E2F1FD;color:#2F78B5}
+.progress{display:flex;align-items:center;gap:16px}
+.ring{flex:none;width:104px;height:104px;position:relative}
+.ring svg{display:block}
+.ring-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-num{font-size:24px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.ring-of{font-size:11px;color:var(--muted);font-weight:700;margin-top:3px}
+.stats{flex:1;display:grid;gap:8px;min-width:0}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:14px;font-size:13.5px;font-weight:700}
+.stat b{font-size:17px;font-variant-numeric:tabular-nums}
+.stat-a{background:var(--mint-soft);color:var(--mint)}
+.stat-b{background:var(--coral-soft);color:var(--coral)}
+.sec-title{margin:6px 4px 0;font-size:18px;font-weight:800}
+.sec-sub{margin:2px 4px 0;font-size:12.5px;color:var(--muted)}
+.journey{list-style:none;margin:0;padding:0}
+.step{position:relative;display:flex;gap:12px;padding:0 0 14px}
+.step:not(:last-child)::before{content:"";position:absolute;left:19px;top:40px;bottom:-2px;width:3px;border-radius:3px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 10px)}
+.step.is-given:not(:last-child)::before{background:var(--mint-soft)}
+.icon{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:18px;font-weight:800;border:3px solid #fff;box-shadow:0 2px 6px -2px rgba(59,51,85,.25)}
+.body{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.body:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.step-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.step-age{font-size:15.5px;font-weight:800}
+.pill{flex:none;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.step-date{margin:4px 0 0;font-size:12.5px;color:var(--muted);font-weight:600}
+.step .chips{margin-top:8px}
+.step .chip{font-size:11.5px;padding:3px 8px}
+.step-note{margin:8px 0 0;font-size:11.5px;color:var(--muted)}
+.st-given .icon{background:var(--mint);color:#fff}
+.st-given .pill{background:var(--mint-soft);color:var(--mint)}
+.st-soon .icon{background:#FFC93C;color:#fff}
+.st-soon .pill{background:var(--sun-soft);color:var(--sun)}
+.st-soon .body{border:2px solid #FFD66B;background:#FFFBEE}
+.st-over .icon{background:var(--coral);color:#fff}
+.st-over .pill{background:var(--coral-soft);color:var(--coral)}
+.st-over .body{border:2px solid #FFB3BE}
+.st-up .icon{background:var(--lav-soft);color:var(--lav)}
+.st-up .pill{background:var(--lav-soft);color:#6B5BB5}
+.form{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted)}
+select,input[type=date]{width:100%;font:inherit;font-size:16px;color:var(--ink);border-radius:14px;border:2px solid var(--line);min-height:48px;background:#FBF7FF;padding:10px 12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-size:15px;font-weight:800;border:0;border-radius:16px;min-height:48px;padding:10px 12px;cursor:pointer}
+.btn-given{grid-column:1/-1;background:linear-gradient(135deg,#3CC49C,#2FA987);color:#fff;box-shadow:0 8px 16px -10px rgba(47,169,135,.9)}
+.btn-appt{background:var(--lav-soft);color:#6B5BB5}
+.btn-clear{background:#F6F1F4;color:var(--muted)}
+.btn:active{transform:scale(.98)}
+.msg{margin:0;font-size:13px;font-weight:700;border-radius:12px;padding:8px 12px}
+.msg-ok{background:var(--mint-soft);color:var(--mint)}
+.msg-bad{background:var(--coral-soft);color:var(--coral)}
+.backup{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.backup .btn{background:#F6F1F4;color:var(--ink);font-size:14px}
+.backup-note{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.notes{background:#FFF3E6;border-radius:20px;padding:14px 16px;font-size:13.5px;line-height:1.5}
+.notes summary{cursor:pointer;font-weight:800;color:#B0602A}
+.notes ul{margin:10px 0 0;padding-left:18px}
+.notes li{margin-bottom:6px}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  .pulse{animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--lav-soft)}50%{box-shadow:0 0 0 9px rgba(155,135,245,.18)}}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="hero-row">
+      <div class="avatar" aria-hidden="true">👶🏻</div>
+      <div>
+        <p class="hello">Vaccine diary of</p>
+        <h1 class="name">Abhisha Mishra</h1>
+      </div>
+    </div>
+    <p class="age">🎈 <span id="age">—</span> old</p>
+    <p class="born">Born 25 Oct 2026 · Schedule from her IAP 2013 card</p>
+  </header>
+
+  <section class="card" id="next">
+    <p class="kicker">Next little poke 💉</p>
+    <div class="next">
+      <div class="bubble pulse">
+        <span class="bubble-num" id="nextDays">—</span>
+        <span class="bubble-lbl" id="nextDaysLbl">days to go</span>
+      </div>
+      <div>
+        <p class="next-title"><span id="nextAge">—</span> shots</p>
+        <p class="next-date">📅 <span id="nextDate">—</span></p>
+        <span class="when" id="nextIn">—</span>
+      </div>
+    </div>
+    <div class="chips" id="nextChips"></div>
+  </section>
+
+  <section class="card">
+    <p class="kicker">Her shield so far 🛡️</p>
+    <div class="progress">
+      <div class="ring">
+        <svg width="104" height="104" viewBox="0 0 104 104" role="img" id="ringSvg" aria-label="Doses given">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8FB1"/><stop offset="1" stop-color="#9B87F5"/></linearGradient></defs>
+          <circle cx="52" cy="52" r="44" fill="none" stroke="#F3ECF7" stroke-width="12"/>
+          <circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 999" transform="rotate(-90 52 52)"/>
+        </svg>
+        <div class="ring-mid">
+          <span class="ring-num" id="doneShots">—</span>
+          <span class="ring-of">of <span id="totalShots">—</span> doses</span>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat stat-a"><span>Visits done</span><span><b id="doneVisits">—</b> / <span id="totalVisits">—</span></span></div>
+        <div class="stat stat-b"><span>Overdue</span><b id="overdue">—</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div>
+    <h2 class="sec-title">Her vaccine journey 🌱</h2>
+    <p class="sec-sub">Tap a visit to record it below.</p>
+  </div>
+  <ol class="journey" id="journey"></ol>
+
+  <section class="card" id="record">
+    <p class="kicker">Record a visit ✏️</p>
+    <div class="form">
+      <label class="field">Which visit
+        <select id="visit" aria-label="Visit"></select>
+      </label>
+      <label class="field">Date
+        <input type="date" id="date" min="2026-10-25" max="2040-12-31" aria-label="Date">
+      </label>
+      <div class="btns">
+        <button type="button" class="btn btn-given" data-act="given">✓ Mark as given</button>
+        <button type="button" class="btn btn-appt" data-act="appt">📅 Set appointment</button>
+        <button type="button" class="btn btn-clear" data-act="clear">Clear visit</button>
+      </div>
+      <p class="msg msg-ok" data-msg="ok" hidden>Saved on this phone 🎉</p>
+      <p class="msg msg-bad" data-msg="date" hidden>Pick a full date first.</p>
+      <p class="msg msg-bad" data-msg="fail" hidden>This browser couldn’t save. Private/incognito mode blocks saving.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="kicker">Backup 💾</p>
+    <div class="backup">
+      <button type="button" class="btn" id="exportBtn">Download backup</button>
+      <button type="button" class="btn" id="importBtn">Restore backup</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <p class="msg msg-ok" id="backupOk" hidden style="margin-top:10px">Backup restored.</p>
+    <p class="msg msg-bad" id="backupBad" hidden style="margin-top:10px">That file isn’t a backup from this app.</p>
+    <p class="backup-note">Records you add are saved in this phone’s browser only. Clearing browser data erases them, and other phones won’t see them. Download a backup now and then.</p>
+  </section>
+
+  <details class="notes">
+    <summary>🧸 Her card uses the 2013 schedule. What’s changed</summary>
+    <ul>
+      <li>The current IAP schedule (ACVIP 2023) starts flu vaccine at 6 months with a second dose at 7 months. The card shows a single flu dose at 7 months.</li>
+      <li>Typhoid conjugate vaccine is now given once at 6–9 months, not at 2 and 5 years as the card shows.</li>
+      <li>MMR is given at 9 months, 15 months and 4–6 years. The card’s 5-year row says “MMR 2”, but it is the third dose.</li>
+      <li>Ask her pediatrician which schedule they follow. The dates here come from the card.</li>
+      <li>Card footnotes: OPV only if IPV can’t be given. Rotavirus is 2 or 3 doses depending on brand, 4–8 weeks apart. Varicella dose 2 can be any time 3 months after dose 1. Typhoid revaccination every 3 years. Tdap is preferred to Td, then Td every 10 years.</li>
+    </ul>
+  </details>
+
+  <p class="foot">Due dates count from 25 Oct 2026. A set appointment replaces the card’s due date.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var DOB = Date.UTC(2026, 9, 25);
+  var DAY = 86400000;
+  var STORE_KEY = 'abhisha-vaccines-v1';
+
+  // Transcribed from Abhisha's IAP 2013 immunization card.
+  var SCHEDULE = [
+    { id: 'birth', age: 'Birth', unit: 'day', offset: 0, vaccines: 'BCG, OPV 0, Hep-B 1', shots: 3 },
+    { id: 'w6', age: '6 weeks', unit: 'day', offset: 42, vaccines: 'DTwP 1, IPV 1, Hep-B 2, Hib 1, Rotavirus 1, PCV 1', shots: 6 },
+    { id: 'w10', age: '10 weeks', unit: 'day', offset: 70, vaccines: 'DTwP 2, IPV 2, Hib 2, Rotavirus 2, PCV 2, Hep-B 3', shots: 6 },
+    { id: 'w14', age: '14 weeks', unit: 'day', offset: 98, vaccines: 'DTwP 3, IPV 3, Hib 3, Rotavirus 3, PCV 3', shots: 5, note: 'Rotavirus 3 only if the brand needs 3 doses' },
+    { id: 'm7', age: '7 months', unit: 'month', offset: 7, vaccines: 'Influenza (flu)', shots: 1 },
+    { id: 'm9', age: '9 months', unit: 'month', offset: 9, vaccines: 'OPV 2, MMR 1', shots: 2 },
+    { id: 'm12', age: '12 months', unit: 'month', offset: 12, vaccines: 'Hep-A 1', shots: 1 },
+    { id: 'm15a', age: '15 months', unit: 'month', offset: 15, vaccines: 'MMR 2', shots: 1 },
+    { id: 'm15b', age: '15 months', unit: 'month', offset: 15, vaccines: 'Varicella 1', shots: 1 },
+    { id: 'm16', age: '16–18 months', unit: 'month', offset: 16, vaccines: 'PCV booster, DTwP/DTaP B1, IPV B1, Hib B1, Hep-B', shots: 5 },
+    { id: 'm18', age: '18 months', unit: 'month', offset: 18, vaccines: 'Hep-A 2 (booster)', shots: 1 },
+    { id: 'y2', age: '2 years', unit: 'year', offset: 2, vaccines: 'Typhoid 1', shots: 1 },
+    { id: 'y5', age: '5 years', unit: 'year', offset: 5, vaccines: 'DTwP/DTaP B2, OPV 3, MMR, Varicella 2, Typhoid 2', shots: 5, note: 'Card prints “MMR 2” here; it is the 3rd MMR dose' },
+    { id: 'y10', age: '10–12 years', unit: 'year', offset: 10, vaccines: 'Tdap / Td', shots: 1, note: 'Then Td every 10 years' }
+  ];
+
+  // Starting records, from the dates written on her card.
+  var DEFAULT_RECORDS = {
+    birth: { given_on: '2026-10-26' },
+    w6: { appointment: '2026-12-10' }
+  };
+
+  function loadRecords() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) { var parsed = JSON.parse(raw); if (parsed && typeof parsed === 'object') return parsed; }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_RECORDS));
+  }
+  function saveRecords(r) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(r)); return true; } catch (e) { return false; }
+  }
+  var records = loadRecords();
+
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function isoOf(t) { return new Date(t).toISOString().slice(0, 10); }
+  function parseIso(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? Date.parse(s + 'T00:00:00Z') : NaN; }
+  function fdate(s) { var t = parseIso(s); if (isNaN(t)) return '—'; var d = new Date(t); return WD[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  function today() { var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function relDays(d) { return d == null ? '—' : d === 0 ? 'Today!' : d === 1 ? 'Tomorrow' : d > 0 ? 'In ' + d + ' days' : (-d) + ' day' + (d === -1 ? '' : 's') + ' late'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function chips(text) { return String(text || '').split(',').map(function (v) { return v.trim(); }).filter(Boolean).map(function (v) { return el('span', 'chip', v); }); }
+
+  function plan() {
+    var t0 = today();
+    return SCHEDULE.map(function (s, i) {
+      var due = s.unit === 'day' ? DOB + s.offset * DAY : s.unit === 'month' ? Date.UTC(2026, 9 + s.offset, 25) : Date.UTC(2026 + s.offset, 9, 25);
+      var rec = records[s.id] || {};
+      var appointment = rec.appointment || null, given_on = rec.given_on || null;
+      var target = appointment ? parseIso(appointment) : due;
+      var days = Math.round((target - t0) / DAY);
+      var status = given_on ? 'Given' : days < 0 ? 'Overdue' : days <= 14 ? 'Due soon' : 'Upcoming';
+      return { id: s.id, order: i, age: s.age, vaccines: s.vaccines, shots: s.shots, note: s.note || '', due: isoOf(due), appointment: appointment, target: isoOf(target), given_on: given_on, status: status, days_until: given_on ? null : days };
+    });
+  }
+
+  var ST = { 'Given': ['st-given', '✓'], 'Due soon': ['st-soon', '⏰'], 'Overdue': ['st-over', '!'], 'Upcoming': ['st-up', '○'] };
+
+  function render() {
+    var rows = plan();
+    var given = rows.filter(function (p) { return p.given_on; });
+    var pending = rows.filter(function (p) { return !p.given_on; }).sort(function (a, b) { return a.target < b.target ? -1 : a.target > b.target ? 1 : a.order - b.order; });
+    var next = pending[0];
+    var sum = function (list) { return list.reduce(function (t, p) { return t + p.shots; }, 0); };
+    var done = sum(given), total = sum(rows);
+
+    var days = Math.round((today() - DOB) / DAY), w = Math.floor(days / 7), d = days % 7;
+    document.getElementById('age').textContent = days < 112 ? (w + ' week' + (w === 1 ? '' : 's') + (d ? ' ' + d + ' day' + (d === 1 ? '' : 's') : '')) : Math.floor(days / 30.4375) + ' months';
+
+    var nextCard = document.getElementById('next');
+    nextCard.hidden = !next;
+    if (next) {
+      document.getElementById('nextDays').textContent = String(Math.abs(next.days_until));
+      document.getElementById('nextDaysLbl').textContent = next.days_until < 0 ? 'days late' : next.days_until === 1 ? 'day to go' : 'days to go';
+      document.getElementById('nextAge').textContent = next.age;
+      document.getElementById('nextDate').textContent = fdate(next.target);
+      var when = document.getElementById('nextIn');
+      when.textContent = relDays(next.days_until);
+      when.className = 'when' + (next.days_until < 0 ? ' late' : '');
+      document.getElementById('nextChips').replaceChildren.apply(document.getElementById('nextChips'), chips(next.vaccines));
+    }
+
+    document.getElementById('doneShots').textContent = done;
+    document.getElementById('totalShots').textContent = total;
+    document.getElementById('doneVisits').textContent = given.length;
+    document.getElementById('totalVisits').textContent = rows.length;
+    document.getElementById('overdue').textContent = rows.filter(function (p) { return p.status === 'Overdue'; }).length;
+    var C = 2 * Math.PI * 44, frac = total ? done / total : 0;
+    document.getElementById('ringArc').setAttribute('stroke-dasharray', frac > 0 ? (C * frac) + ' ' + C : '0 ' + C);
+    document.getElementById('ringSvg').setAttribute('aria-label', done + ' of ' + total + ' vaccine doses given');
+
+    var ol = document.getElementById('journey');
+    ol.replaceChildren();
+    rows.forEach(function (p) {
+      var st = ST[p.status];
+      var li = el('li', 'step ' + st[0] + (p.given_on ? ' is-given' : ''));
+      var ic = el('div', 'icon', st[1]); ic.setAttribute('aria-hidden', 'true');
+      var body = el('button', 'body'); body.type = 'button';
+      body.setAttribute('aria-label', p.age + ': ' + p.status + '. Tap to record.');
+      var top = el('div', 'step-top');
+      top.append(el('span', 'step-age', p.age), el('span', 'pill', p.status));
+      var date = el('p', 'step-date', p.given_on ? 'Given on ' + fdate(p.given_on) : (p.appointment ? 'Appointment ' : 'Due ') + fdate(p.target) + ' · ' + relDays(p.days_until));
+      var ch = el('div', 'chips'); ch.append.apply(ch, chips(p.vaccines));
+      body.append(top, date, ch);
+      if (p.note) body.append(el('p', 'step-note', 'ⓘ ' + p.note));
+      body.addEventListener('click', function () {
+        document.getElementById('visit').value = p.id;
+        document.getElementById('record').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      li.append(ic, body); ol.appendChild(li);
+    });
+
+    var sel = document.getElementById('visit'), keep = sel.value;
+    sel.replaceChildren.apply(sel, rows.map(function (p) {
+      var label = p.age + ' – ' + p.vaccines;
+      return new Option(label.length > 44 ? label.slice(0, 42) + '…' : label, p.id);
+    }));
+    if (keep && rows.some(function (p) { return p.id === keep; })) sel.value = keep;
+    else if (next) sel.value = next.id;
+  }
+
+  function showMsg(which) {
+    document.querySelectorAll('[data-msg]').forEach(function (p) { p.hidden = p.dataset.msg !== which; });
+  }
+
+  var dateInput = document.getElementById('date');
+  var n = new Date();
+  dateInput.value = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+
+  document.querySelectorAll('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = document.getElementById('visit').value, kind = b.dataset.act;
+      if (!id) return;
+      if (kind !== 'clear' && !(dateInput.value && dateInput.validity.valid)) { showMsg('date'); return; }
+      var row = Object.assign({}, records[id] || {});
+      if (kind === 'given') row.given_on = dateInput.value;
+      else if (kind === 'appt') row.appointment = dateInput.value;
+      else row = {};
+      if (Object.keys(row).length) records[id] = row; else delete records[id];
+      showMsg(saveRecords(records) ? 'ok' : 'fail');
+      render();
+    });
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify({ app: 'abhisha-vaccines', version: 1, saved_at: new Date().toISOString(), records: records }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'abhisha-vaccines-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  var fileIn = document.getElementById('importFile');
+  document.getElementById('importBtn').addEventListener('click', function () { fileIn.click(); });
+  fileIn.addEventListener('change', function () {
+    var f = fileIn.files && fileIn.files[0]; if (!f) return;
+    var ok = document.getElementById('backupOk'), bad = document.getElementById('backupBad');
+    f.text().then(function (txt) {
+      var data = JSON.parse(txt);
+      if (!data || data.app !== 'abhisha-vaccines' || typeof data.records !== 'object') throw new Error('bad');
+      var clean = {};
+      SCHEDULE.forEach(function (s) {
+        var r = data.records[s.id]; if (!r) return;
+        var c = {};
+        if (!isNaN(parseIso(r.given_on))) c.given_on = r.given_on;
+        if (!isNaN(parseIso(r.appointment))) c.appointment = r.appointment;
+        if (Object.keys(c).length) clean[s.id] = c;
+      });
+      records = clean; saveRecords(records); render();
+      ok.hidden = false; bad.hidden = true;
+    }).catch(function () { ok.hidden = true; bad.hidden = false; })
+      .finally(function () { fileIn.value = ''; });
+  });
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); });
+  render();
+})();
+</script>
+</body>
+</html>
